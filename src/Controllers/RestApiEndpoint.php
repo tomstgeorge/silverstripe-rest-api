@@ -922,7 +922,7 @@ abstract class RestApiEndpoint extends Controller
 
     private function dataObjectValue($obj, $key)
     {
-        if (method_exists($obj, $key)) {
+        if ((method_exists($obj, $key)) || (method_exists($obj, 'hasMethod') && $obj->hasMethod($key))) {
             return $obj->$key();
         }
         $fieldSpecs = DataObjectSchema::singleton()->fieldSpecs($obj->ClassName);
