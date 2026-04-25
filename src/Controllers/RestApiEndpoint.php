@@ -15,7 +15,7 @@ use SilverStripe\Security\Permission;
 use stdClass;
 use emteknetnz\RestApi\Exceptions\RestApiEndpointConfigException;
 use SilverStripe\ORM\DataObjectSchema;
-use SilverStripe\ORM\ValidationException;
+use SilverStripe\Core\Validation\ValidationException;
 use SilverStripe\Security\SecurityToken;
 use SilverStripe\Versioned\Versioned;
 use SilverStripe\Security\Member;
@@ -706,7 +706,7 @@ abstract class RestApiEndpoint extends Controller
             }
             $obj->doUnpublish();
         } elseif ($action === 'archive') {
-            if ($doCheck && !$obj->canArchive()) {
+            if ($doCheck && !$obj->canDelete()) {
                 throw new RestApiEndpointException('', 403);
             }
             $obj->doArchive();
